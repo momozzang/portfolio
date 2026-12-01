@@ -20,6 +20,7 @@ Works on Cloudflare Pages / Netlify / Vercel too (no build command, publish dir 
 | File | Purpose |
 | --- | --- |
 | `data.js` | All content — edit this |
-| `index.html` | Page shell |
+| `index.html` | Landing page |
+| `about.html`, `experience.html`, `projects.html`, `publications.html`, `hobbies.html`, `contact.html` | One page each (same shell, `data-page` picks the content) |
 | `styles.css` | Styling |
 | `app.js` | Renders `data.js` into the page |

@@ -1,10 +1,11 @@
-/* Renders window.PORTFOLIO (data.js) into the page. No build step. */
+/* Renders window.PORTFOLIO (data.js) into the current page (<body data-page>). No build step. */
 (function () {
   "use strict";
 
   var DATA = window.PORTFOLIO;
   var STORE_KEY = "moses-portfolio-lang";
   var lang = localStorage.getItem(STORE_KEY) || "en";
+  var page = document.body.getAttribute("data-page");
 
   function t(v) {
     if (v == null) return "";
@@ -25,31 +26,21 @@
     "Google Scholar": "M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z",
   };
 
-  // Order = page order; numbers shown next to each section title.
-  var SECTIONS = [
-    "about",
-    "hobbies",
-    "experience",
-    "education",
-    "skills",
-    "projects",
-    "publications",
-    "contact",
-  ];
+  // One HTML file per key (about.html, ...); key order = menu order. "home" (index.html) is the landing page.
+  var PAGES = {
+    about: ["intro", "education"],
+    experience: ["experience", "skills"],
+    projects: ["projects"],
+    publications: ["publications"],
+    hobbies: ["hobbies"],
+    contact: ["contact"],
+  };
 
+  // Heading is optional: the first block of a page is already named by the menu.
   function section(key, label, inner) {
     return (
-      '<section id="' + key + '" class="sec"><h2>' + esc(label) + "</h2>" + inner + "</section>"
+      '<section id="' + key + '" class="sec">' + (label ? "<h2>" + esc(label) + "</h2>" : "") + inner + "</section>"
     );
-  }
-
-  function renderHeader() {
-    var u = DATA.ui[lang];
-    document.getElementById("brand").textContent = t(DATA.profile.name);
-    document.getElementById("nav").innerHTML = SECTIONS.map(function (k) {
-      return '<a href="#' + k + '">' + esc(u[k]) + "</a>";
-    }).join("");
-    document.getElementById("langToggle").textContent = u.toggle;
   }
 
   function iconLinks(links) {
@@ -68,6 +59,17 @@
         );
       })
       .join("");
+  }
+
+  function interests() {
+    var u = DATA.ui[lang];
+    return (
+      '<p class="interests"><span>' +
+      esc(u.interests) +
+      "</span>" +
+      DATA.interests.map(function (i) { return esc(t(i)); }).join(" / ") +
+      "</p>"
+    );
   }
 
   function rows(list, label, body) {
@@ -103,197 +105,217 @@
     );
   }
 
-  function hero() {
-    var p = DATA.profile;
-    var u = DATA.ui[lang];
-    return (
-      '<section class="hero"><h1>' +
-      esc(t(p.name)) +
-      '</h1><p class="lead">' +
-      esc(t(p.title)) +
-      '</p><p class="interests"><span>' +
-      esc(u.interests) +
-      "</span>" +
-      DATA.interests.map(function (i) { return esc(t(i)); }).join(" / ") +
-      '</p><div class="links">' +
-      iconLinks(p.links) +
-      "</div></section>"
-    );
-  }
+  var BLOCKS = {
+    intro: function () {
+      return section(
+        "intro",
+        "",
+        '<div class="about">' +
+          DATA.about
+            .map(function (p) {
+              return "<p>" + esc(t(p)) + "</p>";
+            })
+            .join("") +
+          "</div>" +
+          interests()
+      );
+    },
 
-  function about() {
-    var u = DATA.ui[lang];
-    return section(
-      "about",
-      u.about,
-      '<div class="about">' +
-        DATA.about
-          .map(function (p) {
-            return "<p>" + esc(t(p)) + "</p>";
-          })
-          .join("") +
-        "</div>"
-    );
-  }
+    education: function () {
+      return section("education", DATA.ui[lang].education, timeline(DATA.education));
+    },
 
-  function hobbies() {
-    var u = DATA.ui[lang];
-    return section(
-      "hobbies",
-      u.hobbies,
-      rows(
-        DATA.hobbies,
-        function (h) {
-          return "<strong>" + esc(t(h.name)) + "</strong>";
-        },
-        function (h) {
-          return "<p>" + esc(t(h.note)) + "</p>";
-        }
-      )
-    );
-  }
+    experience: function () {
+      return section("experience", "", timeline(DATA.experience));
+    },
 
-  function skills() {
-    var u = DATA.ui[lang];
-    return section(
-      "skills",
-      u.skills,
-      rows(
-        DATA.skills,
-        function (g) {
-          return "<strong>" + esc(t(g.title)) + "</strong>";
-        },
-        function (g) {
+    skills: function () {
+      return section(
+        "skills",
+        DATA.ui[lang].skills,
+        rows(
+          DATA.skills,
+          function (g) {
+            return "<strong>" + esc(t(g.title)) + "</strong>";
+          },
+          function (g) {
+            return (
+              "<ul>" +
+              g.items
+                .map(function (i) {
+                  var s = t(i);
+                  var k = s.indexOf(": ");
+                  return (
+                    "<li><strong>" +
+                    esc(k < 0 ? s : s.slice(0, k)) +
+                    "</strong>" +
+                    (k < 0 ? "" : esc(s.slice(k))) +
+                    "</li>"
+                  );
+                })
+                .join("") +
+              "</ul>"
+            );
+          }
+        )
+      );
+    },
+
+    projects: function () {
+      var list = DATA.projects
+        .slice()
+        .sort(function (a, b) {
+          return (b.year || 0) - (a.year || 0);
+        })
+        .map(function (p) {
           return (
-            "<ul>" +
-            g.items
-              .map(function (i) {
-                var s = t(i);
-                var k = s.indexOf(": ");
-                return (
-                  "<li><strong>" +
-                  esc(k < 0 ? s : s.slice(0, k)) +
-                  "</strong>" +
-                  (k < 0 ? "" : esc(s.slice(k))) +
-                  "</li>"
-                );
-              })
-              .join("") +
-            "</ul>"
+            '<article class="project"><div class="project-head"><h3>' +
+            esc(t(p.title)) +
+            '</h3><span class="period">' +
+            esc(p.period) +
+            '</span></div><div class="sub">' +
+            esc(t(p.role)) +
+            "</div><p>" +
+            esc(t(p.description)) +
+            '</p><div class="tech">' +
+            esc((p.tech || []).join(" · ")) +
+            "</div></article>"
           );
-        }
-      )
-    );
-  }
+        })
+        .join("");
+      return section("projects", "", list);
+    },
 
-  function projects() {
+    publications: function () {
+      return section(
+        "publications",
+        "",
+        rows(
+          DATA.publications,
+          function (p) {
+            return esc(p.year);
+          },
+          function (p) {
+            var doi = p.doi
+              ? ' · <a href="https://doi.org/' +
+                esc(p.doi) +
+                '" target="_blank" rel="noopener">doi:' +
+                esc(p.doi) +
+                "</a>"
+              : "";
+            return (
+              "<h3>" +
+              esc(p.title) +
+              '</h3><div class="sub">' +
+              esc(p.authors) +
+              '</div><div class="sub"><em>' +
+              esc(p.venue) +
+              "</em>" +
+              doi +
+              "</div>"
+            );
+          }
+        )
+      );
+    },
+
+    hobbies: function () {
+      return section(
+        "hobbies",
+        "",
+        rows(
+          DATA.hobbies,
+          function (h) {
+            return "<strong>" + esc(t(h.name)) + "</strong>";
+          },
+          function (h) {
+            return "<p>" + esc(t(h.note)) + "</p>";
+          }
+        )
+      );
+    },
+
+    contact: function () {
+      var p = DATA.profile;
+      return section(
+        "contact",
+        "",
+        '<div class="contact"><a class="mail" href="mailto:' +
+          esc(p.email) +
+          '">' +
+          esc(p.email) +
+          '</a><div class="links">' +
+          iconLinks(p.links) +
+          "</div></div>"
+      );
+    },
+  };
+
+  function masthead() {
     var u = DATA.ui[lang];
-    var list = DATA.projects
-      .slice()
-      .sort(function (a, b) {
-        return (b.year || 0) - (a.year || 0);
-      })
-      .map(function (p) {
+    var nav = Object.keys(PAGES)
+      .map(function (k) {
         return (
-          '<article class="project"><div class="project-head"><h3>' +
-          esc(t(p.title)) +
-          '</h3><span class="period">' +
-          esc(p.period) +
-          '</span></div><div class="sub">' +
-          esc(t(p.role)) +
-          "</div><p>" +
-          esc(t(p.description)) +
-          '</p><div class="tech">' +
-          esc((p.tech || []).join(" · ")) +
-          "</div></article>"
+          '<a class="item"' +
+          (k === page ? ' aria-current="page"' : "") +
+          ' href="' +
+          k +
+          '.html">' +
+          esc(u[k]) +
+          "</a>"
         );
       })
       .join("");
-    return section("projects", u.projects, list);
-  }
-
-  function publications() {
-    var u = DATA.ui[lang];
-    return section(
-      "publications",
-      u.publications,
-      rows(
-        DATA.publications,
-        function (p) {
-          return esc(p.year);
-        },
-        function (p) {
-          var doi = p.doi
-            ? ' · <a href="https://doi.org/' +
-              esc(p.doi) +
-              '" target="_blank" rel="noopener">doi:' +
-              esc(p.doi) +
-              "</a>"
-            : "";
-          return (
-            "<h3>" +
-            esc(p.title) +
-            '</h3><div class="sub">' +
-            esc(p.authors) +
-            '</div><div class="sub"><em>' +
-            esc(p.venue) +
-            "</em>" +
-            doi +
-            "</div>"
-          );
-        }
-      )
+    return (
+      '<header class="masthead"><a class="name" href="index.html">' +
+      esc(t(DATA.profile.name)) +
+      '</a><div class="rule"></div><nav class="nav" aria-label="Pages">' +
+      nav +
+      "</nav></header>"
     );
   }
 
-  function contact() {
-    var p = DATA.profile;
-    var u = DATA.ui[lang];
-    return section(
-      "contact",
-      u.contact,
-      '<div class="contact"><a class="mail" href="mailto:' +
-        esc(p.email) +
-        '">' +
-        esc(p.email) +
-        '</a><div class="links">' +
-        iconLinks(p.links) +
-        "</div></div>"
+  function home() {
+    return (
+      '<div class="home-extra"><p class="lead">' +
+      esc(t(DATA.profile.title)) +
+      "</p>" +
+      interests() +
+      '<div class="links">' +
+      iconLinks(DATA.profile.links) +
+      "</div></div>"
     );
   }
 
   function render() {
     var u = DATA.ui[lang];
+    var isHome = page === "home";
     document.documentElement.lang = lang === "ko" ? "ko" : "en";
-    document.title = t(DATA.profile.name) + " — " + t(DATA.profile.title);
-    renderHeader();
+    document.title = (isHome ? t(DATA.profile.title) : u[page]) + " — " + t(DATA.profile.name);
     document.getElementById("app").innerHTML =
-      hero() +
-      about() +
-      hobbies() +
-      section("experience", u.experience, timeline(DATA.experience)) +
-      section("education", u.education, timeline(DATA.education)) +
-      skills() +
-      projects() +
-      publications() +
-      contact();
-    document.getElementById("footNote").textContent =
-      "© " + new Date().getFullYear() + " " + t(DATA.profile.name) + ".";
-  }
-
-  document
-    .getElementById("langToggle")
-    .addEventListener("click", function () {
+      '<div class="shell' +
+      (isHome ? " is-home" : "") +
+      '"><button class="lang-toggle" id="langToggle" type="button">' +
+      esc(u.toggle) +
+      "</button>" +
+      masthead() +
+      "<main>" +
+      (isHome
+        ? home()
+        : PAGES[page]
+            .map(function (k) {
+              return BLOCKS[k]();
+            })
+            .join("")) +
+      "</main>" +
+      (isHome ? "" : '<footer class="site-footer">© ' + new Date().getFullYear() + " " + esc(t(DATA.profile.name)) + ".</footer>") +
+      "</div>";
+    document.getElementById("langToggle").addEventListener("click", function () {
       lang = lang === "en" ? "ko" : "en";
       localStorage.setItem(STORE_KEY, lang);
       render();
     });
-
-  // Always start at the top on load/refresh (disable browser scroll restoration).
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
- window.addEventListener("load", function () {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  });
+  }
 
   render();
 })();

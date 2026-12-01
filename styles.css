@@ -11,11 +11,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 72px;
-}
-
 body {
   margin: 0;
   background: var(--bg);
@@ -32,59 +27,38 @@ a {
 }
 
 .wrap {
-  max-width: 820px;
+  max-width: 900px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
-/* Header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
+.shell {
+  position: relative;
 }
 
-.header-inner {
+/* Landing page: the masthead sits alone in the middle of the screen */
+.shell.is-home {
+  min-height: 100vh;
   display: flex;
-  align-items: center;
-  gap: 24px;
-  min-height: 56px;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 6vh;
 }
 
-.brand {
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  margin-left: auto;
-}
-
-.nav a {
-  font-size: 0.88rem;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.nav a:hover {
-  color: var(--text);
+.shell.is-home .masthead {
+  padding-top: 0;
 }
 
 .lang-toggle {
+  position: absolute;
+  top: 16px;
+  right: 0;
   border: 1px solid var(--text);
   background: var(--bg);
   color: var(--text);
   font: inherit;
   font-size: 0.8rem;
   padding: 3px 12px;
-  flex: none;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -94,33 +68,75 @@ a {
   color: var(--bg);
 }
 
-/* Hero */
-.hero {
-  padding: 72px 0 8px;
+/* Masthead: name, one rule, menu — the same on every page */
+.masthead {
+  padding-top: 64px;
+  text-align: center;
 }
 
-.hero h1 {
-  margin: 0;
-  font-size: clamp(2.2rem, 6vw, 3.2rem);
-  line-height: 1.1;
+.name {
+  display: inline-block;
+  font-size: clamp(2rem, 6vw, 3rem);
   font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: var(--text);
+  text-decoration: none;
 }
 
-.hero .lead {
-  margin: 8px 0 20px;
+.rule {
+  height: 2px;
+  margin: 18px 0 12px;
+  background: var(--rule);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+}
+
+.item {
+  padding: 4px 14px;
+  border: 1.5px solid transparent;
+  font-size: 1.05rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.item:hover {
+  border-color: var(--line);
+}
+
+.item[aria-current="page"] {
+  border-color: var(--text);
+}
+
+/* Landing extras */
+.home-extra {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.home-extra .lead {
+  margin: 0 0 8px;
   font-size: 1.15rem;
   color: var(--muted);
 }
 
-.hero .interests {
-  margin: 0 0 22px;
+.home-extra .links {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.interests {
+  margin: 0;
   font-size: 0.92rem;
   color: var(--muted);
 }
 
-.hero .interests span {
+.interests span {
   margin-right: 12px;
   font-weight: 600;
   color: var(--text);
@@ -146,9 +162,9 @@ a {
   opacity: 0.5;
 }
 
-/* Sections */
+/* Content */
 .sec {
-  padding-top: 56px;
+  padding-top: 48px;
 }
 
 .sec h2 {
@@ -161,14 +177,16 @@ a {
   color: var(--text);
 }
 
-/* About */
-.about {
-  padding: 18px 0 0;
+.about p {
+  margin: 0 0 16px;
+  max-width: 46ch;
+  font-size: 1.25rem;
+  line-height: 1.65;
+  color: var(--text);
 }
 
-.about p {
-  margin: 0 0 14px;
-  max-width: 62ch;
+.about + .interests {
+  margin-top: 8px;
 }
 
 /* Rows: label left, content right */
@@ -261,10 +279,6 @@ a {
 }
 
 /* Contact */
-.contact {
-  padding: 24px 0 0;
-}
-
 .contact .mail {
   display: inline-block;
   margin-bottom: 14px;
@@ -281,27 +295,13 @@ a {
   color: var(--muted);
 }
 
-.site-footer p {
-  margin: 0;
-}
-
 @media (max-width: 640px) {
-  .header-inner {
-    flex-wrap: wrap;
-    gap: 6px 16px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+  .masthead {
+    padding-top: 56px;
   }
-  .nav {
-    order: 3;
-    width: 100%;
-    margin-left: 0;
-  }
-  .lang-toggle {
-    margin-left: auto;
-  }
-  .hero {
-    padding-top: 48px;
+  .item {
+    padding: 3px 10px;
+    font-size: 1rem;
   }
   .row {
     grid-template-columns: 1fr;

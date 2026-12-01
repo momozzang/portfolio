@@ -7,6 +7,9 @@ Personal branding site (English default + Korean toggle). Static, no build step.
 All content lives in **`data.js`**. Each text field accepts `{ en, ko }`; the header
 toggle switches language. No code changes needed to update the site.
 
+GitHub Pages lets browsers cache files for 10 minutes. After changing `data.js`, `app.js`
+or `styles.css`, bump `?v=` on their links in every `*.html` so visitors get the new files.
+
 ## Deploy to GitHub Pages
 
 1. Create a repo (e.g. `portfolio`) and push this folder.

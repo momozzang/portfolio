@@ -26,7 +26,16 @@
   };
 
   // Order = page order; numbers shown next to each section title.
-  var SECTIONS = ["experience", "education", "skills", "projects", "publications", "contact"];
+  var SECTIONS = [
+    "about",
+    "hobbies",
+    "experience",
+    "education",
+    "skills",
+    "projects",
+    "publications",
+    "contact",
+  ];
 
   function section(key, label, inner) {
     return (
@@ -109,6 +118,38 @@
       '</p><div class="links">' +
       iconLinks(p.links) +
       "</div></section>"
+    );
+  }
+
+  function about() {
+    var u = DATA.ui[lang];
+    return section(
+      "about",
+      u.about,
+      '<div class="about">' +
+        DATA.about
+          .map(function (p) {
+            return "<p>" + esc(t(p)) + "</p>";
+          })
+          .join("") +
+        "</div>"
+    );
+  }
+
+  function hobbies() {
+    var u = DATA.ui[lang];
+    return section(
+      "hobbies",
+      u.hobbies,
+      rows(
+        DATA.hobbies,
+        function (h) {
+          return "<strong>" + esc(t(h.name)) + "</strong>";
+        },
+        function (h) {
+          return "<p>" + esc(t(h.note)) + "</p>";
+        }
+      )
     );
   }
 
@@ -228,6 +269,8 @@
     renderHeader();
     document.getElementById("app").innerHTML =
       hero() +
+      about() +
+      hobbies() +
       section("experience", u.experience, timeline(DATA.experience)) +
       section("education", u.education, timeline(DATA.education)) +
       skills() +

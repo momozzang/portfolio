@@ -63,7 +63,7 @@ a {
 .nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 18px;
+  gap: 2px 14px;
   margin-left: auto;
 }
 
@@ -84,6 +84,8 @@ a {
   font: inherit;
   font-size: 0.8rem;
   padding: 3px 12px;
+  flex: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -159,6 +161,16 @@ a {
   color: var(--text);
 }
 
+/* About */
+.about {
+  padding: 18px 0 0;
+}
+
+.about p {
+  margin: 0 0 14px;
+  max-width: 62ch;
+}
+
 /* Rows: label left, content right */
 .row {
   display: grid;
@@ -197,6 +209,10 @@ a {
   margin: 8px 0 0;
   font-size: 0.97rem;
   line-height: 1.75;
+}
+
+.row-body > p:first-child {
+  margin-top: 0;
 }
 
 .row-body ul {

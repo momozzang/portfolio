@@ -28,6 +28,62 @@ window.PORTFOLIO = {
     { en: "Quality systems", ko: "품질 시스템" },
   ],
 
+  about: [
+    {
+      en: "I'm a physicist who ended up in semiconductor reliability. Before that I taught math, inspected wind turbine installations in the field, and simulated light inside perovskite devices.",
+      ko: "물리학을 하다가 반도체 신뢰성에 자리 잡았습니다. 그 전에는 수학을 가르쳤고, 풍력터빈 설치 현장의 품질을 점검했고, 페로브스카이트 소자 속 빛을 시뮬레이션했습니다.",
+    },
+    {
+      en: "Most of my work comes down to one question: how long will this last, and why does it eventually fail? Outside work, I'm usually outdoors with a camera, a tent, or a fishing rod.",
+      ko: "제 일은 대부분 하나의 질문으로 모입니다. 이게 얼마나 오래 가고, 왜 결국 망가지는가. 일을 벗어나면 카메라나 텐트, 낚싯대를 들고 밖에 나가 있는 편입니다.",
+    },
+  ],
+
+  hobbies: [
+    {
+      name: { en: "Photography", ko: "사진촬영" },
+      note: {
+        en: "Capturing places and moments worth keeping.",
+        ko: "기억해두고 싶은 장소와 순간을 담습니다.",
+      },
+    },
+    {
+      name: { en: "Camping", ko: "캠핑" },
+      note: {
+        en: "Setting up camp and slowing down outdoors.",
+        ko: "자연 속에서 천천히 쉬어가는 시간.",
+      },
+    },
+    {
+      name: { en: "Fishing", ko: "낚시" },
+      note: {
+        en: "Patience, a good spot, and a bit of luck.",
+        ko: "인내심과 좋은 자리, 약간의 운.",
+      },
+    },
+    {
+      name: { en: "Football", ko: "축구" },
+      note: {
+        en: "Playing the game for the fun of it.",
+        ko: "몸으로 뛰며 즐기는 축구.",
+      },
+    },
+    {
+      name: { en: "Hiking", ko: "등산" },
+      note: {
+        en: "Trails, summits, and the view from the top.",
+        ko: "능선과 정상, 그리고 그 위의 풍경.",
+      },
+    },
+    {
+      name: { en: "Gym", ko: "헬스" },
+      note: {
+        en: "Steady training, one set at a time.",
+        ko: "꾸준히, 한 세트씩.",
+      },
+    },
+  ],
+
   skills: [
     {
       title: { en: "Quality", ko: "품질" },
@@ -265,6 +321,8 @@ window.PORTFOLIO = {
 
   ui: {
     en: {
+      about: "About",
+      hobbies: "Hobbies",
       interests: "Interests",
       skills: "Skills",
       experience: "Experience",
@@ -275,6 +333,8 @@ window.PORTFOLIO = {
       toggle: "한국어",
     },
     ko: {
+      about: "소개",
+      hobbies: "취미",
       interests: "관심 분야",
       skills: "기술",
       experience: "경력",

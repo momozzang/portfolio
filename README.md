@@ -7,15 +7,6 @@ Personal branding site (English default + Korean toggle). Static, no build step.
 All content lives in **`data.js`**. Each text field accepts `{ en, ko }`; the header
 toggle switches language. No code changes needed to update the site.
 
-## Run locally
-
-Open `index.html` directly in a browser, or serve it:
-
-```sh
-python -m http.server 8000
-# http://localhost:8000
-```
-
 ## Deploy to GitHub Pages
 
 1. Create a repo (e.g. `portfolio`) and push this folder.
